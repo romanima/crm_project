@@ -20,6 +20,8 @@ class Advertisement(models.Model):
     active = models.BooleanField('Активно', default=True)
     created_at = models.DateTimeField('Создано', auto_now_add=True)
     updated_at = models.DateTimeField('Обновлено', auto_now=True)
+    budget = models.DecimalField('Затраты', max_digits=12, decimal_places=2, default=0)
+
 
     class Meta:
         verbose_name = 'Объявление'

@@ -7,6 +7,13 @@ class Customer(models.Model):
     email = models.EmailField('Email', blank=True)
     comment = models.TextField('Комментарий', blank=True)
     created_at = models.DateTimeField('Создан', auto_now_add=True)
+    advertisement = models.ForeignKey(
+        'advertisements.Advertisement',
+        on_delete=models.SET_NULL,
+        null=True, blank=True,
+        verbose_name='Пришёл с объявления',
+        related_name='customers',
+    )
 
     class Meta:
         verbose_name = 'Клиент'

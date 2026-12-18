@@ -1,0 +1,9 @@
+{% extends '_base.html' %}
+{% block content %}
+<h1>{{ property }}</h1>
+<p>Адрес: {{ property.address }}</p>
+<p>Цена: {{ property.price }} ₽</p>
+<p>Комнат: {{ property.rooms }}, площадь: {{ property.area }} м²</p>
+<p>Статус: {{ property.get_status_display }}</p>
+<a href="/properties/{{ property.pk }}/edit">Править</a>
+{% endblock %}

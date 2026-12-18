@@ -18,6 +18,14 @@ class Lead(models.Model):
     email = models.EmailField('Email', blank=True)
     source = models.CharField('Источник', max_length=200, blank=True)
     comment = models.TextField('Комментарий', blank=True)
+    advertisement = models.ForeignKey(
+        'advertisements.Advertisement',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name='Объявление',
+        related_name='leads',
+    )
     status = models.CharField(
         'Статус', max_length=20, choices=STATUS_CHOICES, default=STATUS_NEW
     )

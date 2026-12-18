@@ -1,0 +1,14 @@
+{% extends '_base.html' %}
+{% block content %}
+<h1>Объекты недвижимости</h1>
+<a href="/properties/new" class="btn btn-primary">Добавить объект</a>
+<ul>
+    {% for property in properties %}
+    <li>
+        <a href="/properties/{{ property.pk }}">{{ property }}</a> — {{ property.price }} ₽
+        <a href="/properties/{{ property.pk }}/edit">[править]</a>
+        <a href="/properties/{{ property.pk }}/delete">[удалить]</a>
+    </li>
+    {% empty %}<li>Пока ничего нет.</li>{% endfor %}
+</ul>
+{% endblock %}
