@@ -47,6 +47,11 @@
                 <span><i class="fas fa-user-check"></i></span><span class="px-1"> Активные клиенты</span>
             </a></li>
             {% endif %}
+            {% if perms.properties.view_property %}
+            <li><a href="/properties/" class="bar-item text-decoration-none px-3 py-3 d-block">
+                <span><i class="fas fa-home"></i></span><span class="px-1"> Объекты недвижимости</span>
+            </a></li>
+            {% endif %}
             <li>
                 <hr>
             </li>

@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.db.models import Count, Sum
@@ -46,22 +47,22 @@ class AdvertisementDeleteView(DeleteView):
 
 
 @marketer_required
-class AdvertisementStatisticView(ListView):
+class AdvertisementStatisticView(LoginRequiredMixin, ListView):
     model = Advertisement
     template_name = 'ads/ads-statistic.html'
     context_object_name = 'statistics'
 
     def get_queryset(self):
+        # один запрос вместо N+1: счётчики и суммы считаются аннотациями
         return Advertisement.objects.annotate(
-            leads_count=Count('leads', distinct=True),
-            customers_count=Count('customers', distinct=True),
+            leads_count=Count('lead', distinct=True),
+            customers_count=Count('customer', distinct=True),
+            contracts_sum=Sum('customer__contract__amount'),
         )
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         for ad in context['statistics']:
-            total = Contract.objects.filter(
-                customer__advertisement=ad,
-            ).aggregate(s=Sum('amount'))['s'] or 0
-            ad.contracts_sum = total
-            ad.profit = round(float(total) / float(ad.budget), 2) if ad.budget else None
+            ad.profit = (round(float(ad.contracts_sum or 0) / float(ad.budget), 2)
+                         if ad.budget else None)
+        return context

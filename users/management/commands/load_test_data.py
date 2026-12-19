@@ -8,6 +8,7 @@ from leads.models import Lead
 from contracts.models import Contract
 from advertisements.models import Advertisement
 from properties.models import Property
+from django.contrib.auth.models import Permission
 
 User = get_user_model()
 
@@ -128,6 +129,36 @@ class Command(BaseCommand):
             u.set_password('test12345')
             u.save()
         self.stdout.write('Пользователи и группы готовы')
+
+
+
+        from django.apps import apps
+
+        def perms(app_label, *actions):
+            # кодина права = действие_имя_модели (единственное число):
+            # view_advertisement, а не view_advertisements
+            qs = Permission.objects.none()
+            for model in apps.get_app_config(app_label).get_models():
+                qs |= Permission.objects.filter(
+                    content_type__app_label=app_label,
+                    codename__in=[f'{a}_{model._meta.model_name}' for a in actions],
+                )
+            return qs
+
+        PERMS_BY_ROLE = {
+            GROUP_MANAGER: Permission.objects.all(),  # менеджер видит всё
+            GROUP_MARKETER: perms('advertisements', 'view', 'change')
+                | perms('leads', 'view', 'change')
+                | perms('customers', 'view')
+                | perms('properties', 'view'),
+            GROUP_OPERATOR: perms('leads', 'view', 'add', 'change')
+                | perms('customers', 'view', 'add')
+                | perms('contracts', 'view'),
+        }
+        for group_name, group_perms in PERMS_BY_ROLE.items():
+            Group.objects.get(name=group_name).permissions.set(group_perms)
+        self.stdout.write('Права групп выданы')
+
 
         # --- Продукты ---
         products = []

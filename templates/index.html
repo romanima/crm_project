@@ -1,0 +1,13 @@
+{% extends '_base.html' %}
+
+{% block content %}
+<h1 class="mb-4">CRM агентства недвижимости</h1>
+<p class="lead">Учёт недвижимости, рекламы, лидов, клиентов и контрактов.</p>
+<div class="list-group">
+    {% if perms.advertisements.view_advertisement %}<a class="list-group-item" href="/ads/">Рекламные кампании</a>{% endif %}
+    {% if perms.properties.view_property %}<a class="list-group-item" href="/properties/">Объекты недвижимости</a>{% endif %}
+    {% if perms.leads.view_lead %}<a class="list-group-item" href="/leads/">Лиды</a>{% endif %}
+    {% if perms.customers.view_customer %}<a class="list-group-item" href="/customers/">Активные клиенты</a>{% endif %}
+    {% if perms.contracts.view_contract %}<a class="list-group-item" href="/contracts/">Контракты</a>{% endif %}
+</div>
+{% endblock %}
